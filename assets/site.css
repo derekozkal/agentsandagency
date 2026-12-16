@@ -553,6 +553,16 @@ details.more ul{margin-bottom:14px}
 .paper .pm .note{display:inline-block;margin-top:8px;font:700 11px/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border-radius:6px;background:var(--green-wash);color:var(--green)}
 @media (max-width:900px){.papers{grid-template-columns:1fr 1fr}}
 @media (max-width:580px){.papers{grid-template-columns:1fr}}
+.fresh{display:grid;grid-template-columns:150px 1fr;gap:34px;align-items:start;margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px}
+.fresh .paper{display:block}
+.fresh .sheet .st{font-size:13px}
+.fresh h3{font-size:21px;letter-spacing:-.025em;line-height:1.25}
+.fresh h3 a{color:var(--ink);text-decoration:none}
+.fresh h3 a:hover{color:var(--blue)}
+.fresh p{margin-top:12px;max-width:66ch}
+.fresh .by{font-size:14.5px;color:var(--soft);margin-top:8px}
+.fresh .links{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:600}
+@media (max-width:580px){.fresh{grid-template-columns:1fr;gap:24px;padding:24px 20px}.fresh .paper{width:110px}}
 .inits{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .inits li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 28px 26px;overflow:hidden}
 .inits li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--blue)}
