@@ -782,7 +782,10 @@ details.more ul{margin-bottom:14px}
 .kit-touch{position:sticky;top:92px;padding:30px 30px 32px;border-radius:var(--r-lg);background:var(--night);color:var(--on-dark)}
 .kit-touch h3{font-size:26px;color:#fff}
 .kit-touch p{margin-top:10px;color:var(--on-dark-soft);font-size:16.5px}
-.kit-touch .kit-mail{margin-top:22px}
+.kit-touch .kit-link{margin-top:22px}
+.kit-touch .kit-mail{margin-top:16px;font-size:14.5px}
+.kit-mail button,.kit-mail a{color:var(--on-dark);font-size:14.5px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(180,192,211,.5)}
+.kit-mail button:hover,.kit-mail a:hover{color:#fff;text-decoration-color:currentColor}
 .kit-touch .k{font:700 11.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:32px 0 12px}
 .kit-touch .chips span{font-size:13.5px;line-height:1.35;border-radius:14px}
 .kit-bios{display:grid;gap:16px}
@@ -919,7 +922,6 @@ html[data-motion="off"] [data-reveal]{opacity:1!important;transform:none!importa
   .wordmark{font-size:16px}
   .menu-toggle{padding:8px 11px}
   .scholars{grid-template-columns:1fr}
-  .kit-mail .btn{padding:13px 14px;font-size:13.5px}
 }
 
 /* ---------- 404 ---------- */

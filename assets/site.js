@@ -347,6 +347,18 @@
     if (motionOn()) setInterval(function () { if (!paused && !hold && seen && !d.hidden && Date.now() - last >= 9000) show(i + 1); }, 1000);
   })();
 
+  /* ---------- Email on request ----------
+     The address is not in any page. It appears only when a visitor asks for it. */
+  $$('[data-mail]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = d.createElement('a'), to = ['derek', 'agentsandagency.com'].join(String.fromCharCode(64));
+      a.href = 'mail' + 'to:' + to;
+      a.textContent = to;
+      b.parentNode.replaceChild(a, b);
+      a.focus();
+    });
+  });
+
   /* ---------- Footer year ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

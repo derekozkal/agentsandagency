@@ -22,7 +22,7 @@ A small static site. No build step, no framework, no hosting bill. It runs on Gi
 ## Shared files
 
 - `assets/site.css` : all styles for the main pages. Fonts are Montserrat (headings) and Instrument Sans (text), served from `assets/fonts/`. Colors are set at the top under `:root`. Blue marks AI, green marks people, gold is for highlights.
-- `assets/site.js` : menu, scroll reveals, count-ups, inline video, copy buttons, the writing slider, the portrait quotes, and the agent used on the interactive essays page. Pages load both files with `?v=1226` on the end. After a big change to either one, raise that number on every page so returning visitors get the new version right away.
+- `assets/site.js` : menu, scroll reveals, count-ups, inline video, copy buttons, the writing slider, the portrait quotes, and the agent used on the interactive essays page. Pages load both files with `?v=1227` on the end. After a big change to either one, raise that number on every page so returning visitors get the new version right away.
 - `assets/figs.js` : the interactive figures and the toy model behind Fig. 2. Loaded on `interactive.html` only.
 - `assets/img/` : web-sized photos and the exhibit screenshots.
 - `assets/og/` : the preview images that show up when someone shares a link. `home.jpg` is the default. Each essay and the ideas page has its own.
@@ -50,6 +50,7 @@ Edit on github.com (open the file, click the pencil icon, commit). The live site
 - **Add an entry to the jobs list:** in `jobs.html`, copy one `<div class="lcard">` block and edit the title, the description, and the "why" line. Set `data-cap` and the label inside it to the same value, one of CONTEXT, AGENCY, GENERALITY, CODE, COST, MULTIMODAL. The count updates itself.
 - **Change the header or footer:** they are repeated in each main page, so make the same edit in every page that has them: index, writing, ideas, research, media, lab, playground, jobs, interactive, about, agents, 404, and the four in `essays/`.
 - **Change the About page bio or links:** also update `dateModified` in the structured data near the top of `about.html`. Use a full date and time with an offset, like `2026-11-04T10:21:22-06:00`. Central time is `-06:00` in winter and `-05:00` in summer. A date alone, like `2026-11-04`, triggers an "Invalid datetime value" warning in Search Console.
+- **Change the email address:** it isn't written in any page. It lives in `assets/site.js` under "Email on request," and shows only when a visitor clicks "Show the address" on the About page.
 - **CV:** upload a new `cv.pdf` to the repo root.
 
 Or paste any file into Claude and ask for the change.
