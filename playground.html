@@ -12,31 +12,31 @@
 <meta property="og:title" content="The Playground · Agents &amp; Agency · Derek Özkal">
 <meta property="og:description" content="Four free browser games by Derek Özkal, built with AI: Chains &amp; Chaos (Kansas City disc golf), Herd Mentality, Math Grove, and Directorate.">
 <meta property="og:url" content="https://agentsandagency.com/playground.html">
-<meta property="og:image" content="https://agentsandagency.com/assets/og.png">
+<meta property="og:image" content="https://agentsandagency.com/assets/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for AI agents">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="Agents and Agency, the essays" href="https://agentsandagency.substack.com/feed">
+<link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=1226">
 <script>(function(h){h.className+=' js';var a=null;try{a=localStorage.getItem('aa-agent')}catch(e){}h.setAttribute('data-motion',window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on');h.setAttribute('data-agent',a||'on')})(document.documentElement)</script>
 
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead on-dark" data-dark-until="#labhead">
+<header class="masthead on-dark" data-dark-until="#games">
   <div class="masthead-inner">
-    <a class="brand" href="index.html" aria-label="Agents and Agency, home"><svg class="mark" viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2457F5"/><circle cx="22" cy="12" r="9" fill="#12B07A"/><path d="M17 4.52A9 9 0 0 1 17 19.48A9 9 0 0 1 17 4.52Z" fill="currentColor"/></svg><span class="wordmark">Agents <span class="amp">&amp;</span> Agency</span></a>
+    <a class="brand" href="index.html" aria-label="Agents &amp; Agency, home"><svg class="mark" viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2457F5"/><circle cx="22" cy="12" r="9" fill="#12B07A"/><path d="M17 4.52A9 9 0 0 1 17 19.48A9 9 0 0 1 17 4.52Z" fill="currentColor"/></svg><span class="wordmark">Agents <span class="amp">&amp;</span> Agency</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menu</button>
     <nav class="primary" id="nav" aria-label="Primary">
       <a href="writing.html">Writing</a>
       <a href="research.html">Research</a>
       <a href="media.html">Watch &amp; listen</a>
-      <a href="playground.html" aria-current="page">The Lab</a>
+      <a href="lab.html" aria-current="page">The Lab</a>
       <a href="about.html">About</a>
       <a class="nav-cta" href="https://agentsandagency.substack.com" target="_blank" rel="noopener">Subscribe</a>
     </nav>
@@ -46,7 +46,7 @@
 
 <section class="page-head dark dots" id="playhead">
   <div class="wrap">
-    <p class="eyebrow green"><a href="lab.html" style="color:inherit">The Lab</a> / Playground</p>
+    <p class="eyebrow green"><a href="lab.html" class="crumb">The Lab</a> · Playground</p>
     <h1>The Playground</h1>
     <p class="lede">Four browser games I built with AI. They're free, need no account, and work on a phone.</p>
   </div>
@@ -54,6 +54,7 @@
 
 <section class="dark dots" id="games" aria-label="Games" style="padding-top:0">
   <div class="wrap">
+    <h2 class="sr">The games</h2>
     <div class="games">
       <a class="game wide" id="chains" href="chains-and-chaos/">
         <div class="shot"><img src="assets/img/x-chains.jpg" alt="Chains and Chaos: a disc golf hole on a phone next to three player cards" loading="lazy"></div>
@@ -80,15 +81,16 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="index.html" aria-label="Agents and Agency, home"><svg class="mark" viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2457F5"/><circle cx="22" cy="12" r="9" fill="#12B07A"/><path d="M17 4.52A9 9 0 0 1 17 19.48A9 9 0 0 1 17 4.52Z" fill="currentColor"/></svg><span class="wordmark">Agents <span class="amp">&amp;</span> Agency</span></a>
+        <a class="brand" href="index.html" aria-label="Agents &amp; Agency, home"><svg class="mark" viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2457F5"/><circle cx="22" cy="12" r="9" fill="#12B07A"/><path d="M17 4.52A9 9 0 0 1 17 19.48A9 9 0 0 1 17 4.52Z" fill="currentColor"/></svg><span class="wordmark">Agents <span class="amp">&amp;</span> Agency</span></a>
         <p class="fine">Essays, research, and prototypes by Derek Özkal on AI, work, and human agency.</p>
       </div>
       <nav class="foot-nav" aria-label="Footer">
-        <a href="writing.html">Writing</a><a href="research.html">Research</a>
-        <a href="media.html">Watch &amp; listen</a><a href="lab.html">The Lab</a><a href="playground.html">Playground</a>
-        <a href="about.html">About</a><a href="interactive.html">Interactive essays</a>
+        <a href="writing.html">Writing</a><a href="ideas.html">Ideas in brief</a>
+        <a href="research.html">Research</a><a href="media.html">Watch &amp; listen</a>
+        <a href="lab.html">The Lab</a><a href="playground.html">Playground</a>
+        <a href="interactive.html">Interactive essays</a><a href="about.html">About</a>
+        <a href="about.html#contact">Contact</a><a href="cv.pdf">CV (PDF)</a>
         <a href="https://agentsandagency.substack.com" target="_blank" rel="noopener">Substack</a><a href="https://www.linkedin.com/in/derekozkal" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="cv.pdf">CV (PDF)</a>
       </nav>
       <div class="foot-side">
         <p class="k">Share this site</p>
@@ -101,9 +103,9 @@
         <div class="share"><a href="agents.html">A page written for agents</a><a href="llms.txt">llms.txt</a></div>
       </div>
     </div>
-    <div class="foot-base"><span>&copy; 2026 Derek Özkal</span><span>Plain HTML on GitHub Pages. Written by me, built with Claude.</span></div>
+    <div class="foot-base"><span>&copy; <span data-year>2026</span> Derek Özkal</span><span>Plain HTML on GitHub Pages. Written by me, built with Claude.</span></div>
   </div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=1226"></script>
 </body>
 </html>

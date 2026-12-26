@@ -1,13 +1,9 @@
 /* Agents & Agency · shared behavior
-   Menu, reveals, count-ups, motion and agent switches, inline video,
-   the hero's delegation dial, and the unprompted agent. No dependencies. */
+   Menu, reveals, count-ups, motion and agent switches, inline video, copy buttons,
+   the writing rotator, the portrait quotes, and the unprompted agent. No dependencies. */
 (function () {
   'use strict';
   var d = document, html = d.documentElement, w = window;
-  window.__aaReady = true;
-  /* Hide reveal blocks only once this script runs, and skip the fade on the first frame. */
-  html.classList.add('ready', 'no-trans');
-  requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.remove('no-trans'); }); });
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
@@ -41,63 +37,58 @@
     onScroll();
   }
 
-  /* ---------- Reveal on scroll, count-ups, timelines ---------- */
+  /* ---------- Reveal on scroll, count-ups, timelines ----------
+     Nothing is hidden and no number changes until a person scrolls. Crawlers, screenshot
+     tools, and AI agents that never scroll get the finished page with the real figures. */
   function countUp(el) {
     var end = parseFloat(el.getAttribute('data-count')), dec = parseInt(el.getAttribute('data-dec') || '0', 10);
     var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '', comma = el.hasAttribute('data-comma');
-    var fmt = function (v) {
+    var done = el.textContent, t0 = null, dur = 1400;
+    function fmt(v) {
       var s = v.toFixed(dec);
       if (comma) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
       return pre + s + suf;
-    };
-    if (!motionOn()) { el.textContent = fmt(end); return; }
-    var t0 = null, dur = 1400;
+    }
     function step(t) {
       if (!t0) t0 = t;
       var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = fmt(end * e);
+      el.textContent = k < 1 ? fmt(end * e) : done;
       if (k < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
   }
-  var watch = $$('[data-reveal],[data-count],[data-observe]');
-  if ('IntersectionObserver' in w && watch.length) {
-    var vh = w.innerHeight;
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var el = e.target;
-        el.classList.add('is-in');
-        if (el.hasAttribute('data-count') && !el._counted) { el._counted = true; countUp(el); }
-        io.unobserve(el);
-      });
+  var blocks = $$('[data-reveal],[data-observe]'), counts = $$('[data-count]');
+  if ('IntersectionObserver' in w && motionOn() && (blocks.length || counts.length)) {
+    var showIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); showIO.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    watch.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (el.hasAttribute('data-reveal') && r.top < vh * 0.92 && r.bottom > 0) el.classList.add('is-in');
-      if (el.hasAttribute('data-count') && motionOn()) {
-        el.textContent = (el.getAttribute('data-pre') || '') + '0' + (el.getAttribute('data-suf') || '');
-      }
-      io.observe(el);
+    var countIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { countIO.unobserve(e.target); countUp(e.target); } });
     });
-  } else {
-    watch.forEach(function (el) { el.classList.add('is-in'); });
+    var pending = [], ticking = false;
+    /* Backup for fast jumps and anchor links: show anything that has scrolled into view. */
+    var sweep = function () {
+      ticking = false;
+      var vh = w.innerHeight;
+      pending = pending.filter(function (el) {
+        if (el.classList.contains('is-in')) return false;
+        if (el.getBoundingClientRect().top < vh * 0.96) { el.classList.add('is-in'); return false; }
+        return true;
+      });
+      if (!pending.length) { w.removeEventListener('scroll', onSweep); w.removeEventListener('resize', onSweep); }
+    };
+    var onSweep = function () { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } };
+    var arm = function () {
+      w.removeEventListener('scroll', arm);
+      var vh = w.innerHeight, below = function (el) { return el.getBoundingClientRect().top >= vh; };
+      pending = blocks.filter(below);
+      pending.forEach(function (el) { el.classList.add('armed'); showIO.observe(el); });
+      counts.filter(below).forEach(function (el) { countIO.observe(el); });
+      w.addEventListener('scroll', onSweep, { passive: true });
+      w.addEventListener('resize', onSweep);
+    };
+    w.addEventListener('scroll', arm, { passive: true });
   }
-  /* Backup for fast jumps and anchor links: reveal anything that has scrolled into view. */
-  var pending = $$('[data-reveal]'), ticking = false;
-  function sweep() {
-    ticking = false;
-    var vh = w.innerHeight;
-    pending = pending.filter(function (el) {
-      if (el.classList.contains('is-in')) return false;
-      if (el.getBoundingClientRect().top < vh * 0.96) { el.classList.add('is-in'); return false; }
-      return true;
-    });
-    if (!pending.length) w.removeEventListener('scroll', onSweep);
-  }
-  function onSweep() { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }
-  w.addEventListener('scroll', onSweep, { passive: true });
-  w.addEventListener('resize', onSweep);
 
   /* ---------- Switches: motion and agent ---------- */
   function setSvgMotion() {
@@ -256,13 +247,14 @@
   });
   AA.playInline = function (sel) { var a = $(sel); if (a && a.hasAttribute('data-yt')) playInline(a); };
 
-  /* ---------- Copy link ---------- */
-  $$('[data-copy]').forEach(function (b) {
+  /* ---------- Copy buttons ---------- */
+  $$('[data-copy],[data-copy-from]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var txt = b.getAttribute('data-copy'), label = b.textContent;
-      function ok() { b.textContent = 'Link copied'; b.classList.add('done'); setTimeout(function () { b.textContent = label; b.classList.remove('done'); }, 2200); }
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, function () { w.prompt('Copy this link:', txt); }); }
-      else { w.prompt('Copy this link:', txt); }
+      var from = b.getAttribute('data-copy-from'), src = from && $(from);
+      var txt = src ? src.textContent.replace(/\s+/g, ' ').trim() : b.getAttribute('data-copy'), label = b.textContent;
+      function ok() { b.textContent = src ? 'Copied' : 'Link copied'; b.classList.add('done'); setTimeout(function () { b.textContent = label; b.classList.remove('done'); }, 2200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, function () { w.prompt('Copy this:', txt); }); }
+      else { w.prompt('Copy this:', txt); }
     });
   });
 
@@ -326,4 +318,35 @@
     show(0);
     root._rot = { show: show, current: function () { return cur; }, pause: setPaused };
   });
+
+  /* ---------- Quotes under the home portrait ----------
+     A new quote every nine seconds. Waits on hover, on keyboard focus, and off screen.
+     The pause button stops it, and it never moves for visitors who turn off motion. */
+  (function () {
+    var link = $('.qrot'), nav = $('.qnav'); if (!link || !nav) return;
+    var items = $$('li', link), n = items.length, i = 0, hold = false, seen = true, paused = false, last = Date.now();
+    var count = $('.qcount', nav), pause = $('.qpause', nav);
+    function show(k) {
+      i = (k + n) % n; last = Date.now();
+      items.forEach(function (li, j) { li.classList.toggle('on', j === i); li.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
+      if (count) count.textContent = (i + 1) + ' / ' + n;
+    }
+    show(0);
+    $('.qprev', nav).addEventListener('click', function () { show(i - 1); });
+    $('.qnext', nav).addEventListener('click', function () { show(i + 1); });
+    if (pause) pause.addEventListener('click', function () {
+      paused = !paused; last = Date.now();
+      pause.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      pause.setAttribute('aria-label', paused ? 'Resume the quotes' : 'Pause the quotes');
+    });
+    link.addEventListener('mouseenter', function () { hold = true; });
+    link.addEventListener('mouseleave', function () { hold = false; });
+    link.addEventListener('focus', function () { hold = true; });
+    link.addEventListener('blur', function () { hold = false; });
+    if ('IntersectionObserver' in w) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; }).observe(link);
+    if (motionOn()) setInterval(function () { if (!paused && !hold && seen && !d.hidden && Date.now() - last >= 9000) show(i + 1); }, 1000);
+  })();
+
+  /* ---------- Footer year ---------- */
+  $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
