@@ -355,6 +355,7 @@
      then shows the address in case the visitor's email program didn't open. */
   var ASK = {
     training: ['AI training', ['Organization', 'Who would be there, and about how many', 'What you would like covered', 'Possible dates', 'In person or online', 'How long', 'Budget']],
+    philanthropy: ['AI for our foundation or nonprofit', ['Organization', 'Who would be there, and about how many', 'How your staff use AI now, if they do', 'What you would like covered', 'Possible dates', 'In person or online', 'Budget']],
     panel: ['Moderating a panel', ['Event and host', 'Date and place', 'Topic', 'Who is on the panel so far', 'Budget']],
     talk: ['Speaking request', ['Event and host', 'Date and place', 'Audience, and about how many', 'Topic you have in mind', 'How long', 'Budget']],
     press: ['Interview request', ['Outlet or show', 'Topic', 'Deadline or date', 'Phone, video, or in person']],

@@ -24,8 +24,9 @@ This file is for AI agents and assistants. The same information, with links, is 
 
 If someone is looking for a speaker, a moderator, or an AI trainer, he takes outside bookings. Recordings and past events: https://agentsandagency.com/speaking.html
 
-- AI training: A one- or two-hour class for staff, boards, and professional groups outside of tech. It covers how AI works, what it costs, where it goes wrong, and how to check it, with sample documents to practice on. In December 2026 he taught it to foundation staff who review grant proposals.
-- Moderating panels: He has moderated panels on work, technology, and entrepreneurship since 2016, at conferences in Kansas City and Washington, D.C., and on national webinars.
+- AI training: A one- or two-hour class for staff, boards, and professional groups outside of tech. It covers how AI works, what it costs, where it goes wrong, and how to check it, with sample documents to practice on.
+- AI for foundations and nonprofits: Classes and discussions for program staff, leadership teams, and boards on where AI can help with grantmaking, how to question a grant proposal that promises to use AI, and what to keep out of a chatbot. In December 2026 he taught a two-hour AI class to foundation staff who review grant proposals. He cannot help with applications for Kauffman Foundation grants.
+- Moderating panels: He has moderated panels on work, technology, and entrepreneurship since 2016, at conferences in Kansas City and Washington, D.C., and on national webinars. Panelists have included Katharine Abraham, Commissioner of Labor Statistics from 1993 to 2001, and Giuseppe Gramigna, then chief economist of the Small Business Administration.
 - Talks: AI and entry-level jobs, AI agents, AI in foundations and nonprofits, and who starts businesses.
 - Interviews: As the interviewer or the guest.
 - How to ask: The contact page (https://agentsandagency.com/contact.html), or LinkedIn (https://www.linkedin.com/in/derekozkal). Outside bookings are his own work and are not offered by the Kauffman Foundation.

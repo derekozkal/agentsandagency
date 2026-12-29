@@ -38,7 +38,7 @@ Give this list to Claude, or any other AI tool, before it edits the site.
 ## Shared files
 
 - `assets/site.css` : all styles for the main pages. Fonts are Montserrat (headings) and Instrument Sans (text), served from `assets/fonts/`. Colors are set at the top under `:root`. Blue marks AI, green marks people, gold is for highlights.
-- `assets/site.js` : menu, scroll reveals, count-ups, inline video, copy buttons, the writing slider, the portrait quotes, the contact buttons, and the agent on the interactive essays page. Pages load both files with `?v=1229` on the end. After a big change to either one, raise that number on every page so returning visitors get the new version right away.
+- `assets/site.js` : menu, scroll reveals, count-ups, inline video, copy buttons, the writing slider, the portrait quotes, the contact buttons, and the agent on the interactive essays page. Pages load both files with `?v=1230` on the end. After a big change to either one, raise that number on every page so returning visitors get the new version right away.
 - `assets/figs.js` : the interactive figures and the toy model behind Fig. 2. Loaded on `interactive.html` only.
 - `assets/img/` : web-sized photos.
 - `assets/og/` : the preview images that show up when someone shares a link. `home.jpg` is the default. `speaking.jpg` covers the speaking and contact pages. Each essay and the summaries page has its own.
