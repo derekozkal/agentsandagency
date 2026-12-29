@@ -127,7 +127,7 @@
   /* ---------- Fig. 1 · Who moves first? ---------- */
   var STAGES = [
     { owners: ['you', 'you', 'you', 'ai'], ai: 'AI, when asked',
-      story: '<span class="lede">Hammer.</span> You want a playhouse for your kid. You pick the design, buy the lumber, and drive the nails with a nail gun. The tool does what you aim it at.' },
+      story: '<span class="lede">Hammer.</span> You want a playhouse for your kid. You pick the design, buy the lumber, and drive the nails with a nail gun.' },
     { owners: ['you', 'you', 'ai', 'ai'], ai: 'AI',
       story: '<span class="lede">Contractor.</span> You tell a contractor you want a playhouse. They draw the plans, order the lumber, and build it. Wanting one was still your decision.' },
     { owners: ['ai', 'ai', 'ai', 'ai'], ai: 'AI, unasked',
@@ -187,10 +187,10 @@
     var svg = $('svg', root), verdict = $('.verdict', root);
     var draw = tweener(svg, { h: 340 });
     function words(i) {
-      if (!i.crunch) return '<b class="ok">NO CRUNCH</b>Juniors keep replenishing judgment while captured expertise matures. That outcome costs real apprenticeship spending.';
-      if (i.rebound) return '<b class="mid">DIP, THEN RECOVERY</b>Capacity bottoms out at ' + i.pct + '% of where it started in year ' + i.min.y + ', then recovers to ' + i.endPct + '%. Survivable if nothing important happens during the dip.';
-      if (i.min.y >= AAModel.YEARS) return '<b class="bad">CRUNCH</b>Capacity falls for all 25 years and ends at ' + i.endPct + '% of where it started. Solvent on paper, short when it counts.';
-      return '<b class="bad">CRUNCH</b>Capacity bottoms out at ' + i.pct + '% in year ' + i.min.y + ' and ends at ' + i.endPct + '%. The seniors left before anything replaced them.';
+      if (!i.crunch) return '<b class="ok">HOLDS UP</b>New people keep learning the work, so expertise never drops very far. It takes a lot of spending on training to get this result.';
+      if (i.rebound) return '<b class="mid">DIP, THEN RECOVERY</b>Capacity bottoms out at ' + i.pct + '% of where it started in year ' + i.min.y + ', then recovers to ' + i.endPct + '%.';
+      if (i.min.y >= AAModel.YEARS) return '<b class="bad">SHORTAGE</b>Capacity falls for all 25 years and ends at ' + i.endPct + '% of where it started.';
+      return '<b class="bad">SHORTAGE</b>Capacity bottoms out at ' + i.pct + '% in year ' + i.min.y + ' and ends at ' + i.endPct + '%. The senior people retired before anyone was ready to replace them.';
     }
     function update() {
       oa.textContent = a.value; op.textContent = p.value; setFill(a); setFill(p);

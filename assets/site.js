@@ -14,8 +14,9 @@
   AA.motionOn = motionOn;
 
   /* ---------- Old anchors that moved to their own pages ---------- */
-  var moved = { '#writing': 'writing.html', '#network': 'research.html', '#media': 'media.html', '#about': 'about.html', '#lab': 'lab.html' };
+  var moved = { '#writing': 'writing.html', '#network': 'research.html', '#media': 'speaking.html', '#about': 'about.html', '#contact': 'contact.html', '#lab': 'lab.html' };
   if (/(^|\/)(index\.html)?$/.test(location.pathname) && moved[location.hash]) location.replace(moved[location.hash]);
+  if (/\/about(\.html)?$/.test(location.pathname) && location.hash === '#contact') location.replace('contact.html');
 
   /* ---------- Header ---------- */
   var mast = $('.masthead'), nav = $('#nav'), tog = $('.menu-toggle');
@@ -134,10 +135,10 @@
     function save() { sess('aa-agent-log', JSON.stringify(log)); tally(); }
     function tally() {
       var t = $('#agentTally'); if (!t) return;
-      if (!on()) { t.innerHTML = 'The agent is off. It will stay quiet until you turn it back on.'; return; }
-      if (!log.offers) { t.innerHTML = 'No unprompted offers yet this visit.'; return; }
-      t.innerHTML = 'This visit the agent made <b>' + log.offers + '</b> unprompted ' + (log.offers === 1 ? 'offer' : 'offers') +
-        '. You accepted <b>' + log.yes + '</b> and declined <b>' + log.no + '</b>.';
+      if (!on()) { t.innerHTML = 'The agent is off.'; return; }
+      if (!log.offers) { t.innerHTML = 'It hasn\'t offered anything yet.'; return; }
+      t.innerHTML = 'So far it has made <b>' + log.offers + '</b> ' + (log.offers === 1 ? 'offer' : 'offers') +
+        '. You said yes to <b>' + log.yes + '</b> and no to <b>' + log.no + '</b>.';
     }
     function build() {
       el = d.createElement('div');
@@ -251,7 +252,8 @@
   $$('[data-copy],[data-copy-from]').forEach(function (b) {
     b.addEventListener('click', function () {
       var from = b.getAttribute('data-copy-from'), src = from && $(from);
-      var txt = src ? src.textContent.replace(/\s+/g, ' ').trim() : b.getAttribute('data-copy'), label = b.textContent;
+      var ps = src ? $$('p', src) : [];
+      var txt = src ? (ps.length ? ps : [src]).map(function (p) { return p.textContent.replace(/\s+/g, ' ').trim(); }).join('\n\n') : b.getAttribute('data-copy'), label = b.textContent;
       function ok() { b.textContent = src ? 'Copied' : 'Link copied'; b.classList.add('done'); setTimeout(function () { b.textContent = label; b.classList.remove('done'); }, 2200); }
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, function () { w.prompt('Copy this:', txt); }); }
       else { w.prompt('Copy this:', txt); }
@@ -347,15 +349,36 @@
     if (motionOn()) setInterval(function () { if (!paused && !hold && seen && !d.hidden && Date.now() - last >= 9000) show(i + 1); }, 1000);
   })();
 
-  /* ---------- Email on request ----------
-     The address is not in any page. It appears only when a visitor asks for it. */
+  /* ---------- Contact ----------
+     My email address is not written in any page, which keeps it away from spam bots.
+     Each button on the contact page opens a message with a subject and a few questions,
+     then shows the address in case the visitor's email program didn't open. */
+  var ASK = {
+    training: ['AI training', ['Organization', 'Who would be there, and about how many', 'What you would like covered', 'Possible dates', 'In person or online', 'How long', 'Budget']],
+    panel: ['Moderating a panel', ['Event and host', 'Date and place', 'Topic', 'Who is on the panel so far', 'Budget']],
+    talk: ['Speaking request', ['Event and host', 'Date and place', 'Audience, and about how many', 'Topic you have in mind', 'How long', 'Budget']],
+    press: ['Interview request', ['Outlet or show', 'Topic', 'Deadline or date', 'Phone, video, or in person']],
+    other: ['', []]
+  };
   $$('[data-mail]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var a = d.createElement('a'), to = ['derek', 'agentsandagency.com'].join(String.fromCharCode(64));
-      a.href = 'mail' + 'to:' + to;
-      a.textContent = to;
-      b.parentNode.replaceChild(a, b);
-      a.focus();
+      var t = ASK[b.getAttribute('data-mail')] || ASK.other, box = $('#mailbox'); if (!box) return;
+      var to = ['derek', 'agentsandagency.com'].join(String.fromCharCode(64));
+      var body = 'Hi Derek,\r\n\r\n' + t[1].map(function (q) { return q + ':\r\n'; }).join('\r\n');
+      var tail = (t[0] ? 'subject=' + encodeURIComponent(t[0]) + '&' : '') + 'body=' + encodeURIComponent(body);
+      box.innerHTML = '<p>If nothing opened, you can write to me here:</p><p class="addr"><a class="to"></a>' +
+        '<button type="button" class="copy">Copy address</button><a class="gm" target="_blank" rel="noopener">Open in Gmail</a></p>';
+      box.classList.add('on');
+      var link = $('.to', box), gm = $('.gm', box), cp = $('.copy', box);
+      link.textContent = to; link.href = 'mail' + 'to:' + to + '?' + tail;
+      gm.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + (t[0] ? '&su=' + encodeURIComponent(t[0]) : '') + '&body=' + encodeURIComponent(body);
+      cp.addEventListener('click', function () {
+        function ok() { cp.textContent = 'Copied'; cp.classList.add('done'); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(to).then(ok, function () { w.prompt('Copy this:', to); });
+        else w.prompt('Copy this:', to);
+      });
+      link.click();
+      if (box.getBoundingClientRect().bottom > w.innerHeight) box.scrollIntoView({ block: 'center', behavior: motionOn() ? 'smooth' : 'auto' });
     });
   });
 

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The AI Diffusion Atlas · Agents &amp; Agency · Derek Özkal</title>
 <link rel="canonical" href="https://agentsandagency.com/atlas.html">
-<meta name="description" content="Who is actually adopting AI in America: businesses, workers, and states. Built on real, published data from the Census Bureau, the Federal Reserve, and the Anthropic Economic Index.">
+<meta name="description" content="How many businesses and workers in the United States are using AI, by state, using published numbers from the Census Bureau, the Federal Reserve, and the Anthropic Economic Index.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agents &amp; Agency">
 <meta property="og:title" content="The AI Diffusion Atlas">
-<meta property="og:description" content="Who is actually adopting AI in America: businesses, workers, and states. A prototype by Derek Özkal, built on published data.">
+<meta property="og:description" content="How many businesses and workers in the United States are using AI, by state. A side project by Derek Özkal, using published numbers.">
 <meta property="og:url" content="https://agentsandagency.com/atlas.html">
 <meta property="og:image" content="https://agentsandagency.com/assets/img/x-atlas.jpg">
 <meta property="og:image:width" content="1000">
@@ -158,10 +158,10 @@ h2{font-weight:800}
 <body>
 
 <header class="hd"><div class="wrap">
-  <p class="kicker"><a href="index.html">Agents &amp; Agency</a> · <a href="lab.html"><b>The Lab</b></a></p>
+  <p class="kicker"><a href="index.html">Agents &amp; Agency</a> · <a href="lab.html"><b>Side projects</b></a></p>
   <h1>The AI Diffusion Atlas</h1>
-  <p class="statusline">Status: working prototype · every figure real and sourced, as dated · the tool itself unaudited</p>
-  <p class="lede">Who is actually adopting AI in America? It depends on what you count. (Census Bureau, Federal Reserve, Anthropic Economic Index), with the date and source attached and the gaps labeled as gaps. The interesting part isn't any single number. It's why they disagree.</p>
+  <p class="statusline">Status: a prototype. Every number comes from a published source and is shown with its date. I haven't audited the page itself.</p>
+  <p class="lede">How many businesses and workers in the United States are using AI? The answer depends on who gets counted. This page puts numbers from the Census Bureau, the Federal Reserve, and the Anthropic Economic Index next to each other and explains why they differ.</p>
   <div class="stats" id="hdrstats"></div>
 </div></header>
 
@@ -171,35 +171,35 @@ h2{font-weight:800}
 
 <!-- PANE 0 · THE TWO NUMBERS -->
 <section class="pane" id="p0">
-  <h2>Two numbers that are both true</h2>
-  <p class="sub">Ask "how much AI adoption is there?" and you'll hear everything from "under a fifth of businesses" to "most of the workforce." Those answers come from different, well-run surveys, and they're both right. Anyone planning around AI needs to know which number answers which question.</p>
+  <h2>Two ways to count</h2>
+  <p class="sub">Depending on the survey, you'll hear that one in five businesses uses AI or that four in ten workers do. Both numbers come from good surveys. One of them counts businesses and the other counts people.</p>
 
   <div class="duel">
     <div class="card">
       <div class="big">19.8%</div>
       <div class="who">…of U.S. businesses use AI</div>
       <div class="src">U.S. Census Bureau, Business Trends &amp; Outlook Survey · biweekly, ~1.2M-business frame · as of May 3, 2026</div>
-      <p class="d">Firm-weighted: every business counts once, and 95% of U.S. firms have fewer than 50 employees. The best answer to "what share of <i>businesses</i> have adopted?"</p>
+      <p class="d">Every business counts once here, and 95% of U.S. firms have fewer than 50 employees. Use this number if you want to know what share of <i>businesses</i> use AI.</p>
     </div>
     <div class="card">
       <div class="big alt">41%</div>
       <div class="who">…of the labor force uses generative AI at work</div>
       <div class="src">Real-Time Population Survey (Bick, Blandin &amp; Deming) · Nov 2025 · 12% daily, 35% weekly</div>
-      <p class="d">Person-weighted: every worker counts once, and most workers work at large firms. The best answer to "what share of <i>workers</i> use it?"</p>
+      <p class="d">Every worker counts once here, and most people work at large firms. Use this number if you want to know what share of <i>workers</i> use AI.</p>
     </div>
   </div>
 
   <div class="third">
     <div class="big">78%</div>
-    <p class="d" style="font-size:14.5px;color:var(--soft);margin-top:6px"><b style="color:var(--ink)">…of the labor force works at a firm that has adopted AI</b>, the employment-weighted view, from the Atlanta Fed's Survey of Business Uncertainty (Nov 2025). About 54% work at firms using large language models specifically. Read this as the upper bound on who has access to AI at work.</p>
+    <p class="d" style="font-size:14.5px;color:var(--soft);margin-top:6px"><b style="color:var(--ink)">…of the labor force works at a firm that has adopted AI</b>, according to the Atlanta Fed's Survey of Business Uncertainty (Nov 2025). About 54% work at firms that use large language models specifically. Think of this as the most people who could have access to AI at work.</p>
   </div>
 
-  <h3 style="margin-top:28px">Why the numbers disagree (legitimately)</h3>
+  <h3 style="margin-top:28px">Why the numbers are different</h3>
   <div class="why-grid">
-    <div class="why"><div class="k">Composition</div><p><b>Big firms adopt most and employ most.</b> Firms with 250+ employees adopt at roughly twice the rate of the smallest firms, and they employ 56% of the workforce. Count firms, you get about 20%. Count people, you get several times that.</p></div>
-    <div class="why"><div class="k">Question design</div><p><b>"Producing goods or services" vs. "any business function."</b> The Census asked the narrow version until November 2025, then broadened it, and measured adoption jumped. Same firms, different question, different number.</p></div>
-    <div class="why"><div class="k">Materiality</div><p><b>Using AI once is not running on AI.</b> Worker surveys catch any use; business surveys are read as asking about meaningful deployment. Both are worth measuring. They are not the same thing.</p></div>
-    <div class="why"><div class="k">Who answers</div><p><b>Executives, workers, and survey-fillers know different things.</b> Some respondents don't know what their firm uses; some leaders now face pressure to say yes. The Fed's review treats this as real but secondary.</p></div>
+    <div class="why"><div class="k">Who gets counted</div><p><b>Big firms use AI more and employ more people.</b> Firms with 250 or more employees use AI at roughly twice the rate of the smallest firms, and they employ 56% of the workforce. If you count firms you get about 20%, and if you count people you get several times that.</p></div>
+    <div class="why"><div class="k">How the question is worded</div><p><b>The Census Bureau changed its question in November 2025.</b> It used to ask about using AI to produce goods or services. Now it asks about any business function, and the number went up when the wording changed.</p></div>
+    <div class="why"><div class="k">How much use counts</div><p><b>Worker surveys count any use at all.</b> Businesses tend to read the question as asking about something bigger than one person trying a chatbot. Both are useful to know, and they measure different things.</p></div>
+    <div class="why"><div class="k">Who answers</div><p><b>The person filling out the survey may not know.</b> Some people don't know what their own firm uses, and some leaders now feel pressure to say yes. The Federal Reserve's review found that this matters, but less than the other reasons.</p></div>
   </div>
 
   <p class="srcnote">Sources: <a href="https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html" target="_blank" rel="noopener">Federal Reserve, "Monitoring AI Adoption in the US Economy" (Apr 2026)</a> · <a href="https://www.census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">Census Bureau, "AI Use at U.S. Businesses" (May 2026)</a> · Real-Time Population Survey (Bick, Blandin &amp; Deming 2026).</p>
@@ -207,21 +207,21 @@ h2{font-weight:800}
 
 <!-- PANE 1 · STATE LEDGER -->
 <section class="pane" id="p1">
-  <h2>The state ledger</h2>
-  <p class="sub">Share of businesses using AI in any business function, by state: real BTOS estimates from the survey wave closing out 2025, compiled by Ooma from Census data. Also shown: the share <strong>expecting</strong> to use AI within six months, which is where the movement is. Sort by the gap between the two and the map gets interesting.</p>
+  <h2>State by state</h2>
+  <p class="sub">This is the share of businesses in each state that use AI for any business function. The estimates are from the last Census survey period of 2025, as compiled by Ooma. You can also see the share that <strong>expect</strong> to use AI within six months, and sort by the gap between the two.</p>
 
   <div class="chips" id="regfilter"></div>
   <div class="chips" id="sorts"></div>
   <div class="regcards" id="regcards"></div>
   <div class="card" id="ledger"></div>
   <div class="explain" id="ledgerexplain"></div>
-  <p class="srcnote">Source: U.S. Census Bureau BTOS (question: AI use "in any business function," last two weeks), state estimates from the final 2025 survey segment as <a href="https://www.ooma.com/blog/business/states-fastest-to-adopt-ai-in-workplace/" target="_blank" rel="noopener">compiled by Ooma</a>. Values marked * use the most recent unsuppressed segment. North Dakota and Alaska current-use estimates were suppressed for data quality in all 2025 segments. Single-segment state estimates are noisier than national ones; treat ranks as neighborhoods, not verdicts. The "Heartland" here is the 20-state mid-continent definition. DC is excluded from this table (not in the compilation); in early-2026 multi-wave averages it ranks near the top, around 22.5%.</p>
+  <p class="srcnote">Source: U.S. Census Bureau BTOS (question: AI use "in any business function," last two weeks), state estimates from the final 2025 survey segment as <a href="https://www.ooma.com/blog/business/states-fastest-to-adopt-ai-in-workplace/" target="_blank" rel="noopener">compiled by Ooma</a>. Values marked * use the most recent unsuppressed segment. North Dakota and Alaska current-use estimates were suppressed for data quality in all 2025 segments. State estimates from a single survey period are noisier than national ones, so don't read much into small differences in rank. The "Heartland" here is the 20-state mid-continent definition. DC is excluded from this table (not in the compilation); in early-2026 multi-wave averages it ranks near the top, around 22.5%.</p>
 </section>
 
 <!-- PANE 2 · SECTORS & SIZE -->
 <section class="pane" id="p2">
-  <h2>Sectors and size: where adoption actually lives</h2>
-  <p class="sub">Two patterns do most of the explaining. AI adoption concentrates in <strong>information and finance</strong> (cognitive, analytical work), and it rises steeply with <strong>firm size</strong>. If you know a state's industry mix and firm-size mix, you can roughly guess its adoption rate before looking it up.</p>
+  <h2>By industry and company size</h2>
+  <p class="sub">AI use is highest in <strong>information and finance</strong>, and it goes up with <strong>company size</strong>. If you know what kinds of companies a state has and how big they are, you can make a decent guess at its number before you look it up.</p>
 
   <div class="grid2">
     <div class="card pad">
@@ -241,75 +241,75 @@ h2{font-weight:800}
         <div class="bar-item"><div class="t"><span>100–249 employees</span><b>32%</b></div><div class="track"><div class="fill" style="width:64%;background:var(--ink)"></div></div></div>
         <div class="bar-item"><div class="t"><span>4 or fewer employees</span><b>&lt;20%</b></div><div class="track"><div class="fill" style="width:38%;background:#9AA7BA"></div></div></div>
       </div>
-      <p class="srcnote" style="margin-top:10px">BTOS, Dec 2025 to May 2026. Growth over that stretch came from firms with 20+ employees; the smallest firms didn't move significantly.</p>
+      <p class="srcnote" style="margin-top:10px">BTOS, Dec 2025 to May 2026. The growth over that stretch came from firms with 20 or more employees. The smallest firms didn't change much.</p>
     </div>
   </div>
 
-  <div class="explain" style="margin-top:20px"><b>The worker-side mirror.</b> The same sectors lead when you ask people instead of firms: 63% of workers in finance and 62% in professional services report using generative AI for work (Real-Time Population Survey, Nov 2025). Fastest year-over-year growth in worker use? Manufacturing, up about 14.5 percentage points. Worth watching for every state whose economy leans that way.</div>
+  <div class="explain" style="margin-top:20px"><b>You see the same pattern when you ask workers.</b> 63% of workers in finance and 62% in professional services say they use generative AI for work (Real-Time Population Survey, Nov 2025). Manufacturing grew the most over the past year, up about 14.5 percentage points.</div>
 
   <p class="srcnote">Sources: <a href="https://www.census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">Census Bureau (May 2026)</a> · <a href="https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html" target="_blank" rel="noopener">Federal Reserve note (Apr 2026)</a>, figs. 3 and 4.</p>
 </section>
 
 <!-- PANE 3 · USAGE MAP -->
 <section class="pane" id="p3">
-  <h2>The usage map, from the inside</h2>
-  <p class="sub">Surveys ask people what they do. The <strong>Anthropic Economic Index</strong> measures what one frontier model actually does all day: millions of anonymized Claude conversations, mapped to tasks, occupations, and places. It's one company's traffic, not the whole economy. It is also the only public state-level usage data that isn't self-reported.</p>
+  <h2>Where people use Claude</h2>
+  <p class="sub">The <strong>Anthropic Economic Index</strong> takes millions of anonymized Claude conversations and sorts them by task, occupation, and place. It covers one company's product, so it can't tell you about the whole economy. It's useful because it records what people did, and surveys have to rely on what people remember.</p>
 
   <div class="aei-grid">
     <div class="aei-card">
       <div class="v">3.82×</div>
-      <div class="l"><b>Washington, DC</b> leads the country in Claude use per working-age adult, at 3.82 times its population share. The heaviest uses: editing documents and searching for information. Draw your own conclusions about what DC does for a living.</div>
+      <div class="l"><b>Washington, DC</b> uses Claude more than any state, at 3.82 times its share of the working-age population. People there use it most for editing documents and searching for information.</div>
     </div>
     <div class="aei-card">
       <div class="v">Top 5</div>
-      <div class="l"><b>DC, Utah, California, New York, Virginia</b> lead per-capita usage. California alone accounts for about 25% of total U.S. usage. Note Utah: also #3 in the country on <i>expected</i> business adoption in the state ledger. Two datasets, same signal.</div>
+      <div class="l"><b>DC, Utah, California, New York, Virginia</b> use it the most per person. California makes up about 25% of all U.S. use. Utah also ranks third for businesses that expect to start using AI.</div>
     </div>
     <div class="aei-card">
       <div class="v">30% → 24%</div>
-      <div class="l">The top five states' share of per-person usage <b>fell</b> from 30% to 24% between August 2025 and February 2026. Usage is spreading out, not concentrating. At the current rate, states converge to roughly equal per-capita use in <b>5 to 9 years</b>.</div>
+      <div class="l">The top five states' share of per-person use <b>fell</b> from 30% to 24% between August 2025 and February 2026, so use is spreading out. At that rate, states would reach roughly equal use per person in <b>5 to 9 years</b>.</div>
     </div>
     <div class="aei-card">
       <div class="v">+0.7%</div>
-      <div class="l">A 1% higher state GDP per capita is associated with about 0.7% higher usage per capita. Adoption follows income and occupation mix, which means it follows the economic geography we already have. Unless something changes it.</div>
+      <div class="l">When a state's GDP per person is 1% higher, its use per person is about 0.7% higher. Use tends to follow income and the kinds of jobs a state has.</div>
     </div>
   </div>
 
-  <div class="explain" style="margin-top:20px"><b>Why this matters for the middle of the country.</b> Diffusion is happening; the convergence numbers are genuinely good news. But "equal usage in 5 to 9 years at the current rate" is a projection, not a promise. The states that close the gap faster will be the ones whose businesses, schools, and civic institutions treat adoption as a skill to build rather than weather to endure. That's a policy choice, which means it's a thing regions can actually do something about.</div>
+  <div class="explain" style="margin-top:20px"><b>What this means for the middle of the country.</b> The gap between states is closing, which is good news. The estimate of 5 to 9 years only holds if things keep going at the current rate, though. I'd expect the gap to close faster in places where employers and schools teach people how to use these tools.</div>
 
-  <p class="srcnote">Sources: <a href="https://www.anthropic.com/research/economic-index-geography" target="_blank" rel="noopener">Anthropic Economic Index: geographic report (2025)</a> · <a href="https://www.anthropic.com/research/economic-index-march-2026-report" target="_blank" rel="noopener">AEI "Learning curves" report (Mar 2026)</a> · <a href="https://www.anthropic.com/economic-index" target="_blank" rel="noopener">the index</a>. Disclosure: I've funded and followed AI-and-work research since 2016; I use these data because they're public and methodologically documented, not because this site was built with Claude. Though it was. See <a href="lab.html">the Lab</a>.</p>
+  <p class="srcnote">Sources: <a href="https://www.anthropic.com/research/economic-index-geography" target="_blank" rel="noopener">Anthropic Economic Index: geographic report (2025)</a> · <a href="https://www.anthropic.com/research/economic-index-march-2026-report" target="_blank" rel="noopener">AEI "Learning curves" report (Mar 2026)</a> · <a href="https://www.anthropic.com/economic-index" target="_blank" rel="noopener">the index</a>. Disclosure: I built this site with Claude, which Anthropic makes. I used Anthropic's data because it's public and the methods are documented.</p>
 </section>
 
 <!-- PANE 4 · METHOD -->
 <section class="pane" id="p4">
-  <h2>Method, sources, and what's still missing</h2>
+  <h2>Methods and sources</h2>
   <div class="prose">
     <h3>What this page is</h3>
-    <p>A prototype atlas of AI diffusion labeled with its source and date. It exists because the public conversation keeps colliding two kinds of numbers, firm-weighted and person-weighted, and calling the collision a controversy. It isn't one. It's arithmetic plus question design.</p>
+    <p>This is a prototype. I made it because people often quote two kinds of numbers, one that counts businesses and one that counts workers, as if one of them had to be wrong. Most of the difference comes from who is being counted and how the question was asked.</p>
 
-    <h3>The sources, and what each is best for</h3>
+    <h3>The sources</h3>
     <ul>
-      <li><b>Census BTOS</b>: best estimate of the share of U.S. <i>businesses</i> using AI. Biweekly, huge frame, state-level detail. Question broadened in Nov 2025 from "producing goods or services" to "any business function," so be careful comparing across that seam.</li>
-      <li><b>Real-Time Population Survey</b> (Bick, Blandin &amp; Deming): best estimate of the share of the <i>labor force</i> using generative AI at work. Quarterly since Aug 2024.</li>
-      <li><b>Atlanta Fed Survey of Business Uncertainty</b>: employment-weighted view from executives; best read as the share of workers <i>at</i> adopting firms.</li>
-      <li><b>Anthropic Economic Index</b>: observed usage of one frontier model, mapped to tasks, occupations, and geography. Not the whole market; uniquely not self-reported.</li>
+      <li><b>Census BTOS</b>: the best estimate of the share of U.S. <i>businesses</i> using AI. It comes out every two weeks, has a very large sample, and has numbers for each state. The question got broader in November 2025, so be careful comparing numbers from before and after.</li>
+      <li><b>Real-Time Population Survey</b> (Bick, Blandin &amp; Deming): the best estimate of the share of the <i>labor force</i> using generative AI at work. It has come out every quarter since August 2024.</li>
+      <li><b>Atlanta Fed Survey of Business Uncertainty</b>: a survey of executives, weighted by how many people each firm employs. Read it as the share of workers <i>at</i> firms that use AI.</li>
+      <li><b>Anthropic Economic Index</b>: what people used one AI model for, sorted by task, occupation, and place. It covers only one company, and it comes from usage records instead of a survey.</li>
     </ul>
 
-    <h3>A correction, in public</h3>
-    <p>An earlier version of this atlas leaned hard on a "shadow adoption" story: workers using AI far ahead of their employers' formal programs. Newer evidence says most of the firm-versus-worker gap is composition and question framing, with genuinely informal use a real but smaller slice. Executives now report adoption at rates that leave little room for secrecy. So this page changed. Updating in public is the point of publishing at all.</p>
+    <h3>A correction</h3>
+    <p>An earlier version of this page said that workers were using AI far ahead of their employers. Newer evidence says most of that gap comes from who gets counted and how the questions are worded. Some workers do use AI without telling anyone, but it's a smaller part of the story than I thought, so I changed the page.</p>
 
-    <h3>What's still missing (the useful part)</h3>
-    <p>Three things I'd love to see: <b>(1)</b> a person-weighted worker survey with state-level samples, so the worker map could sit beside the business map; <b>(2)</b> a public state-by-state split of AI exposure into automation-leaning and augmentation-leaning work, so states could tell a productivity opportunity from a transition problem; <b>(3)</b> adoption-intensity measures (hours, tasks, spend), because "used AI in the last two weeks" is a low bar and everyone knows it. I wrote about why absent data is itself information in <a href="https://www.kauffman.org/currents/the-value-in-knowing-what-is-missing/" target="_blank" rel="noopener">The Value in Knowing What Is Missing</a>, back when the missing data was about entrepreneurs. The song remains the same.</p>
+    <h3>What I'd still like to see</h3>
+    <p>First, a survey of workers that is big enough to give numbers for each state. Second, a public breakdown of how much of each state's work AI is likely to take over and how much it's likely to help with. Third, a measure of how much people use AI, such as hours, tasks, or spending, because having used it once in the last two weeks doesn't tell you much. I wrote about why it matters what we don't measure in <a href="https://www.kauffman.org/currents/the-value-in-knowing-what-is-missing/" target="_blank" rel="noopener">The Value in Knowing What Is Missing</a>.</p>
 
-    <h3>Update cadence</h3>
-    <p>BTOS publishes biweekly; RPS quarterly; AEI periodically. I'll try to refresh this page when the numbers change enough to matter. </p>
+    <h3>Updates</h3>
+    <p>The Census numbers come out every two weeks and the population survey every quarter. I'll try to update this page when they change enough to matter.</p>
   </div>
 </section>
 
 </div></main>
 
 <footer class="ft"><div class="wrap"><div class="fineprint">
-The AI Diffusion Atlas · an Agents &amp; Agency Lab exhibit · all figures from published sources as dated: U.S. Census Bureau BTOS · Federal Reserve Board · Federal Reserve Bank of Atlanta SBU · Real-Time Population Survey · Anthropic Economic Index · state compilation via Ooma<br>
-Written and built with Claude Fable 5 in Kansas City · © 2026 Derek Özkal
+The AI Diffusion Atlas, a side project by Derek Özkal. All figures are from published sources: U.S. Census Bureau BTOS · Federal Reserve Board · Federal Reserve Bank of Atlanta SBU · Real-Time Population Survey · Anthropic Economic Index · state compilation via Ooma<br>
+Built with Claude in Kansas City · © 2026 Derek Özkal
 </div></div></footer>
 
 <script>
@@ -321,7 +321,7 @@ document.getElementById("hdrstats").innerHTML=
  st("of workers are at firms that adopted AI · Atlanta Fed, Nov 2025","78%");
 
 /* ---------- Tabs ---------- */
-var TABS=["The two numbers","State ledger","Sectors & size","The usage map","Method & gaps"];
+var TABS=["Two ways to count","State by state","Industry and size","Where people use Claude","Methods"];
 var tabsEl=document.getElementById("tabs");
 TABS.forEach(function(t,i){
   var b=document.createElement("button");
@@ -401,9 +401,9 @@ var RHEX={H:"#067A55",W:"#2457F5",E:"#B7791F"};
 var RN={H:"Heartland",W:"West",E:"East"};
 
 var EXPLAIN={
- cur:"<b>Ranked by current use.</b> Number one is the state where the largest share of businesses reported using AI in the previous two weeks. Worth noticing: this is not a coastal-elite list. Tennessee, Nebraska, Kansas, Minnesota, Indiana, and Missouri all sit in the top 16. The middle of the country is not sitting this out, whatever the discourse says.",
- fut:"<b>Ranked by expected use.</b> The share of businesses expecting to use AI within six months. Intention, not behavior, but intention is where next year's ranking comes from. Utah's leap (29th in current use, 3rd in expected) is the one to watch; Texas, Kansas, and South Carolina also expect big moves.",
- jump:"<b>Ranked by the gap between expected and current use.</b> The states whose businesses expect the most adoption growth in the next six months. Arguably the most policy-relevant sort on the page: expectation gaps are where training programs, extension services, and chambers of commerce can meet demand instead of manufacturing it."
+ cur:"<b>Ranked by current use.</b> The state at the top has the largest share of businesses that used AI in the previous two weeks. Tennessee, Nebraska, Kansas, Minnesota, Indiana, and Missouri are all in the top 16.",
+ fut:"<b>Ranked by expected use.</b> This is the share of businesses that expect to use AI within six months. Utah moves the most, from 29th in current use to 3rd. Texas, Kansas, and South Carolina also expect big increases.",
+ jump:"<b>Ranked by the gap between expected and current use.</b> Businesses in the states at the top expect the most growth over the next six months, so those may be good places to offer training."
 };
 
 var curReg="ALL",curSort="cur";

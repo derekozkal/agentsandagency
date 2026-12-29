@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>The Lab · Agents &amp; Agency · Derek Özkal</title>
-<meta name="description" content="Working prototypes by Derek Özkal: interactive essays, an AI diffusion atlas, a list of jobs that didn't exist in 2022, this website, and some baking, plus a link to the Playground.">
+<title>Side projects · Derek Özkal</title>
+<meta name="description" content="Side projects by Derek Özkal: a few experiments with AI, four browser games, and some baking.">
 <meta name="theme-color" content="#0A1A2E">
 <link rel="canonical" href="https://agentsandagency.com/lab.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agents &amp; Agency">
-<meta property="og:title" content="The Lab · Agents &amp; Agency · Derek Özkal">
-<meta property="og:description" content="Working prototypes by Derek Özkal: interactive essays, an AI diffusion atlas, a list of jobs that didn't exist in 2022, this website, and some baking, plus a link to the Playground.">
+<meta property="og:title" content="Side projects · Derek Özkal">
+<meta property="og:description" content="Side projects by Derek Özkal: a few experiments with AI, four browser games, and some baking.">
 <meta property="og:url" content="https://agentsandagency.com/lab.html">
 <meta property="og:image" content="https://agentsandagency.com/assets/og/home.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,115 +22,94 @@
 <link rel="alternate" type="application/rss+xml" title="Agents and Agency, the essays" href="https://agentsandagency.substack.com/feed">
 <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1227">
+<link rel="stylesheet" href="assets/site.css?v=1229">
 <script>(function(h){h.className+=' js';var a=null;try{a=localStorage.getItem('aa-agent')}catch(e){}h.setAttribute('data-motion',window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on');h.setAttribute('data-agent',a||'on')})(document.documentElement)</script>
-
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead on-dark" data-dark-until="#labhead">
+<header class="masthead">
   <div class="masthead-inner">
     <a class="brand" href="index.html" aria-label="Agents &amp; Agency, home"><svg class="mark" viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2457F5"/><circle cx="22" cy="12" r="9" fill="#12B07A"/><path d="M17 4.52A9 9 0 0 1 17 19.48A9 9 0 0 1 17 4.52Z" fill="currentColor"/></svg><span class="wordmark">Agents <span class="amp">&amp;</span> Agency</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menu</button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i><span>Menu</span></button>
     <nav class="primary" id="nav" aria-label="Primary">
+      <a href="speaking.html">Speaking &amp; training</a>
       <a href="writing.html">Writing</a>
       <a href="research.html">Research</a>
-      <a href="media.html">Watch &amp; listen</a>
-      <a href="lab.html" aria-current="page">The Lab</a>
       <a href="about.html">About</a>
-      <a class="nav-cta" href="https://agentsandagency.substack.com" target="_blank" rel="noopener">Subscribe</a>
     </nav>
+    <a href="contact.html" class="nav-cta">Contact</a>
   </div>
 </header>
 <main id="main">
-
-<section class="page-head dark dots" id="labhead">
+<section class="page-head" style="padding-bottom:44px">
   <div class="wrap">
-    <p class="eyebrow green">The Lab</p>
-    <h1>I write about AI and work. Here I build with it.</h1>
-    <p class="lede">Building is how I check whether the ideas hold up. Everything here is a prototype. Some are tools, some are models. The games have their own room, the Playground.</p>
+    <h1 style="margin-top:0">Side projects</h1>
+    <p class="lede">I learn AI tools by building things with them. These are experiments. I haven’t checked the numbers in them carefully enough for anyone to cite.</p>
   </div>
 </section>
 
-<section id="prototypes" aria-labelledby="proto-h">
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec" id="proto-h">Prototypes</h2>
-      <p class="sec-intro">Working versions of ideas I write about. Each one is an argument I haven't verified yet. If a number looks wrong, <a href="https://agentsandagency.substack.com" target="_blank" rel="noopener">tell me in the comments</a>.</p>
+    <div class="cols-2">
+      <div id="prototypes">
+        <h2 class="subhead" style="margin:0 0 16px">About AI and work</h2>
+        <ul class="plain-list">
+        <li><a href="interactive.html">Interactive essays</a><br>Three of my essays turned into small models you can change.</li>
+        <li><a href="atlas.html">AI Diffusion Atlas</a><br>Published numbers on which businesses and workers in the United States are using AI, by state.</li>
+        <li><a href="jobs.html">Jobs that didn’t exist in 2022</a><br>A list of 18 kinds of work that came along with newer AI models.</li>
+        </ul>
+      </div>
+      <div id="games">
+        <h2 class="subhead" style="margin:0 0 16px">Games</h2>
+        <ul class="plain-list">
+        <li><a href="chains-and-chaos/">Chains &amp; Chaos</a><br>A disc golf card game set on two Kansas City courses, Heritage Park and Water Works.</li>
+        <li><a href="herd-mentality/">Herd Mentality</a><br>Unicorns with laser horns defend a bridge from grumpy clouds.</li>
+        <li><a href="grove/">Math Grove</a><br>Summer math practice I built for my daughters. It’s free for anyone to use.</li>
+        <li><a href="directorate.html">Directorate</a><br>You run a spy agency from 1972 to 2026.</li>
+        </ul>
+      </div>
     </div>
-    <div class="xgrid xgrid-4">
-      <a class="xcard" href="interactive.html">
-        <div class="shot"><img src="assets/img/x-interactive.jpg" alt="" loading="lazy"></div>
-        <div class="xb"><h3>Interactive essays</h3><p>Three essays turned into small models you can play with, plus the site's one agent.</p></div>
-      </a>
-      <a class="xcard" href="atlas.html">
-        <div class="shot"><img src="assets/img/x-atlas.jpg" alt="" loading="lazy"></div>
-        <div class="xb"><h3>The AI Diffusion Atlas</h3><p>Who is adopting AI in America, built on published data.</p></div>
-      </a>
-      <a class="xcard" href="jobs.html">
-        <div class="shot art-d" aria-hidden="true"><span>Context Engineer</span><span>Evals Designer</span><span>Agent Operations Lead</span></div>
-        <div class="xb"><h3>Jobs that didn't exist in 2022</h3><p>A running list of work that frontier models made possible.</p></div>
-      </a>
-      <a class="xcard" href="https://github.com/derekozkal/agentsandagency" target="_blank" rel="noopener">
-        <div class="shot"><img src="assets/img/x-site.jpg" alt="" loading="lazy"></div>
-        <div class="xb"><h3>This website</h3><p>Written and built with Claude, then edited until it sounded like me. Plain HTML on GitHub Pages.</p></div>
-      </a>
+    <div id="kitchen">
+      <h2 class="subhead">Cooking</h2>
+      <p class="subnote" style="margin-bottom:0">I also ask AI for help with recipes, mostly ratios and what to do when something goes wrong. It’s been a good helper, though it gets an oven temperature wrong now and then.</p>
+      <div class="bakes">
+        <img src="assets/img/kitchen-pie.jpg" alt="Homemade apple pie" width="900" height="675" loading="lazy">
+        <img src="assets/img/kitchen-calzones.jpg" alt="Two homemade calzones" width="900" height="675" loading="lazy">
+        <img src="assets/img/kitchen-braid.jpg" alt="Braided apple cinnamon bread" width="900" height="675" loading="lazy">
+      </div>
     </div>
+    <p class="sim-note" style="margin-top:44px">The code for this website is <a href="https://github.com/derekozkal/agentsandagency" target="_blank" rel="noopener">on GitHub</a>. I built it with Claude.</p>
   </div>
 </section>
-
-<section class="exhibit dark dots" id="playground" aria-labelledby="play-h">
-  <div class="wrap">
-    <h2 id="play-h" style="color:#fff">The Playground</h2>
-    <p class="sec-intro">Four browser games, built with AI: Kansas City disc golf, laser unicorns, a math garden, and a covert agency. Free, no account, phone friendly.</p>
-    <p><a class="btn" href="playground.html">Go to the Playground</a></p>
-  </div>
-</section>
-
-<section class="exhibit" id="kitchen">
-  <div class="wrap">
-    <div class="xhead"><span class="tag live">Verified by consumption · replication ongoing</span></div>
-    <h2>The Kitchen</h2>
-    <p class="sec-intro">I spend my working hours on human-AI collaboration, so it seems only fair to disclose my own. These were made by me, with AI as sous-chef for recipes, ratios, and troubleshooting. <strong>Peer review was conducted by my family</strong>, and the braided cinnamon apple bread got a "revise and resubmit." So I made an apple pie, which went much better.</p>
-    <div class="polaroids">
-      <figure class="polaroid"><img src="assets/img/kitchen-pie.jpg" alt="Homemade apple pie" loading="lazy"><figcaption>Apple pie. Most of the effort went into the crust.</figcaption></figure>
-      <figure class="polaroid"><img src="assets/img/kitchen-calzones.jpg" alt="Two homemade calzones" loading="lazy"><figcaption>Calzones, n=2. One spinach, one not. Randomized within household.</figcaption></figure>
-      <figure class="polaroid"><img src="assets/img/kitchen-braid.jpg" alt="Braided apple cinnamon bread" loading="lazy"><figcaption>Braided apple-cinnamon loaf. The braid is load-bearing.</figcaption></figure>
-    </div>
-    <p class="sim-note" style="margin-top:28px">Findings so far: AI is a good cooking partner. It's patient with basic questions, happy to help at 10 p.m., and wrong about an oven temperature about once per project. Also in the rotation: veggie burgers, stews, and a cheesecake. Methodology shared on request.</p>
-  </div>
-</section>
-
 </main>
 <footer class="site">
   <div class="wrap">
     <div class="foot">
       <div>
         <a class="brand" href="index.html" aria-label="Agents &amp; Agency, home"><svg class="mark" viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2457F5"/><circle cx="22" cy="12" r="9" fill="#12B07A"/><path d="M17 4.52A9 9 0 0 1 17 19.48A9 9 0 0 1 17 4.52Z" fill="currentColor"/></svg><span class="wordmark">Agents <span class="amp">&amp;</span> Agency</span></a>
-        <p class="fine">Essays, research, and prototypes by Derek Özkal on AI, work, and human agency.</p>
+        <p class="fine">Derek Özkal writes, teaches, and speaks about AI and work. He is based in Kansas City.</p>
       </div>
       <nav class="foot-nav" aria-label="Footer">
-        <a href="writing.html">Writing</a><a href="ideas.html">Ideas in brief</a>
-        <a href="research.html">Research</a><a href="media.html">Watch &amp; listen</a>
-        <a href="lab.html">The Lab</a><a href="playground.html">Playground</a>
-        <a href="interactive.html">Interactive essays</a><a href="about.html">About</a>
-        <a href="about.html#contact">Contact</a><a href="cv.pdf">CV (PDF)</a>
-        <a href="https://agentsandagency.substack.com" target="_blank" rel="noopener">Substack</a><a href="https://www.linkedin.com/in/derekozkal" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="speaking.html">Speaking &amp; training</a><a href="ideas.html">Essay summaries</a>
+        <a href="writing.html">Writing</a><a href="cv.pdf">CV (PDF)</a>
+        <a href="research.html">Research</a><a href="https://agentsandagency.substack.com" target="_blank" rel="noopener">Substack</a>
+        <a href="about.html">About</a><a href="https://www.linkedin.com/in/derekozkal" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="contact.html">Contact</a><a href="lab.html">Side projects</a>
       </nav>
       <div class="foot-side">
         <p class="k">Share this site</p>
         <div class="share">
           <button type="button" class="share-copy" data-copy="https://agentsandagency.com/">Copy link</button>
           <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fagentsandagency.com%2F" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://bsky.app/intent/compose?text=Agents%20and%20Agency%2C%20essays%20and%20prototypes%20on%20AI%2C%20work%2C%20and%20human%20agency%20by%20Derek%20%C3%96zkal%3A%20https%3A%2F%2Fagentsandagency.com%2F" target="_blank" rel="noopener">Bluesky</a>
+          <a href="https://bsky.app/intent/compose?text=Derek%20%C3%96zkal%20on%20AI%20and%20work%3A%20https%3A%2F%2Fagentsandagency.com%2F" target="_blank" rel="noopener">Bluesky</a>
         </div>
         <p class="k" style="margin-top:24px">For AI agents</p>
         <div class="share"><a href="agents.html">A page written for agents</a><a href="llms.txt">llms.txt</a></div>
       </div>
     </div>
-    <div class="foot-base"><span>&copy; <span data-year>2026</span> Derek Özkal</span><span>Plain HTML on GitHub Pages. Written by me, built with Claude.</span></div>
+    <div class="foot-base"><span>&copy; <span data-year>2026</span> Derek Özkal</span><span>I write the essays. Claude helped build the site.</span></div>
   </div>
 </footer>
-<script src="assets/site.js?v=1227"></script>
+<script src="assets/site.js?v=1229"></script>
 </body>
 </html>

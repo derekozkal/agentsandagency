@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Interactive essays · The Lab · Derek Özkal</title>
-<meta name="description" content="Three of Derek Özkal's essays turned into small models you can play with, plus an agent that offers to do things you didn't ask for.">
+<title>Interactive essays · Derek Özkal</title>
+<meta name="description" content="Three of Derek Özkal's essays turned into small interactive models.">
 <meta name="theme-color" content="#0A1A2E">
 <link rel="canonical" href="https://agentsandagency.com/interactive.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agents &amp; Agency">
-<meta property="og:title" content="Interactive essays · The Lab · Derek Özkal">
-<meta property="og:description" content="Three of Derek Özkal's essays turned into small models you can play with, plus an agent that offers to do things you didn't ask for.">
+<meta property="og:title" content="Interactive essays · Derek Özkal">
+<meta property="og:description" content="Three of Derek Özkal's essays turned into small interactive models.">
 <meta property="og:url" content="https://agentsandagency.com/interactive.html">
 <meta property="og:image" content="https://agentsandagency.com/assets/og/home.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <link rel="alternate" type="application/rss+xml" title="Agents and Agency, the essays" href="https://agentsandagency.substack.com/feed">
 <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1227">
+<link rel="stylesheet" href="assets/site.css?v=1229">
 <script>(function(h){h.className+=' js';var a=null;try{a=localStorage.getItem('aa-agent')}catch(e){}h.setAttribute('data-motion',window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on');h.setAttribute('data-agent',a||'on')})(document.documentElement)</script>
 
 </head>
@@ -31,29 +31,28 @@
 <header class="masthead on-dark" data-dark-until="#inthead">
   <div class="masthead-inner">
     <a class="brand" href="index.html" aria-label="Agents &amp; Agency, home"><svg class="mark" viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2457F5"/><circle cx="22" cy="12" r="9" fill="#12B07A"/><path d="M17 4.52A9 9 0 0 1 17 19.48A9 9 0 0 1 17 4.52Z" fill="currentColor"/></svg><span class="wordmark">Agents <span class="amp">&amp;</span> Agency</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menu</button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i><span>Menu</span></button>
     <nav class="primary" id="nav" aria-label="Primary">
+      <a href="speaking.html">Speaking &amp; training</a>
       <a href="writing.html">Writing</a>
       <a href="research.html">Research</a>
-      <a href="media.html">Watch &amp; listen</a>
-      <a href="lab.html" aria-current="page">The Lab</a>
       <a href="about.html">About</a>
-      <a class="nav-cta" href="https://agentsandagency.substack.com" target="_blank" rel="noopener">Subscribe</a>
     </nav>
+    <a href="contact.html" class="nav-cta">Contact</a>
   </div>
 </header>
 <main id="main">
 
 <section class="page-head dark dots" id="inthead">
   <div class="wrap">
-    <p class="eyebrow green"><a href="lab.html" class="crumb">The Lab</a> · Prototype</p>
-    <h1>Three essays you can play with</h1>
-    <p class="lede">Each figure turns the argument of one essay into a small model you can push on. They make the assumptions visible. None of them is a forecast.</p>
+    <p class="back"><a href="lab.html">Side projects</a></p>
+    <h1>Interactive essays</h1>
+    <p class="lede">I turned the main argument of three essays into small models you can change. They're only meant to show how the arguments work, so please don't read them as forecasts.</p>
     <div class="agent-panel" id="agent-panel">
       <div class="ap-text">
-        <p class="ap-k"><span class="ap-dot" aria-hidden="true"></span>This page has an agent</p>
-        <p>It's the only page on the site that does. Every so often it will offer to do something you didn't ask for. You decide. That's the argument of <a href="https://agentsandagency.substack.com/p/unprompted" target="_blank" rel="noopener">Unprompted</a>, acted out.</p>
-        <p class="tally" id="agentTally">No unprompted offers yet this visit.</p>
+        <p class="ap-k"><span class="ap-dot" aria-hidden="true"></span>About the agent on this page</p>
+        <p>Every so often it will offer to do something you didn't ask for, and you can say yes or no. I wrote about agents like this in <a href="essays/unprompted.html">Unprompted</a>.</p>
+        <p class="tally" id="agentTally">It hasn't offered anything yet.</p>
       </div>
       <button class="toggle" type="button" data-toggle="agent" aria-pressed="true"><i aria-hidden="true"></i>Agent: <b>on</b></button>
     </div>
@@ -75,7 +74,7 @@
           <button type="button" role="radio" data-stage="1" aria-checked="false">Contractor</button>
           <button type="button" role="radio" data-stage="2" aria-checked="false">Unprompted</button>
         </div>
-        <button type="button" class="fig-play" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>Watch it happen</button>
+        <button type="button" class="fig-play" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>Play all three</button>
       </div>
       <ol class="track">
         <li class="step you"><span class="n">01</span><span class="nm">Notice a need</span><span class="who"><i aria-hidden="true"></i><b>You</b></span></li>
@@ -84,15 +83,15 @@
         <li class="step ai"><span class="n">04</span><span class="nm">Do the work</span><span class="who"><i aria-hidden="true"></i><b>AI, when asked</b></span></li>
       </ol>
       <div class="story" aria-live="polite">
-        <p><span class="lede">Hammer.</span> You want a playhouse for your kid. You pick the design, buy the lumber, and drive the nails with a nail gun. The tool does what you aim it at.</p>
+        <p><span class="lede">Hammer.</span> You want a playhouse for your kid. You pick the design, buy the lumber, and drive the nails with a nail gun.</p>
         <div class="pips"><span>Decisions that stayed yours</span><span class="row"><i class="on"></i><i class="on"></i><i class="on"></i><b>3 of 3</b></span></div>
       </div>
-      <figcaption class="cap"><b>Fig. 1.</b> Based on my July 2026 essay <a href="https://agentsandagency.substack.com/p/unprompted" target="_blank" rel="noopener">Unprompted</a>. Chat tools work like a hammer. Agentic tools work more like a contractor. The next step is agents that choose the goal themselves and act before anyone asks. The essay asks what that does to human agency.</figcaption>
+      <figcaption class="cap"><b>Fig. 1.</b> From my July 2026 essay <a href="essays/unprompted.html">Unprompted</a>. A chatbot works a bit like a hammer, and newer AI agents work more like a contractor. The essay is about the step after that, when an agent picks the goal and gets started before anyone asks.</figcaption>
     </figure>
     <figure class="fig" data-fig="liquidity" id="fig-liquidity" data-reveal>
       <div class="fig-top">
         <span class="fig-no">Fig. 2</span>
-        <h3 class="fig-title">Solvent on paper, short when it counts</h3>
+        <h3 class="fig-title">What happens to expertise</h3>
         <a class="fig-src" href="https://agentsandagency.substack.com/p/the-liquidity-crisis-of-expertise" target="_blank" rel="noopener">Read the essay &rarr;</a>
       </div>
       <div class="model">
@@ -100,16 +99,16 @@
           <div class="ctl">
             <label for="lq-adopt">AI takes over junior work <output data-o="adopt">70</output></label>
             <input type="range" id="lq-adopt" data-k="adopt" min="0" max="100" value="70">
-            <p class="hint">How fast the profession hands entry-level work to models.</p>
+            <p class="hint">How quickly a profession hands its entry-level work to AI.</p>
           </div>
           <div class="ctl">
             <label for="lq-app">Apprenticeship investment <output class="green" data-o="apprentice">30</output></label>
             <input type="range" class="green" id="lq-app" data-k="apprentice" min="0" max="100" value="30">
-            <p class="hint">Deliberate spending on the slow way: juniors doing hard things next to seniors.</p>
+            <p class="hint">How much it spends on having junior people do hard work alongside senior people.</p>
           </div>
           <div class="presets" role="group" aria-label="Preset scenarios">
-            <button type="button" data-preset="85,15">Where we're headed</button>
-            <button type="button" data-preset="70,75">The expensive fix</button>
+            <button type="button" data-preset="85,15">Fast adoption, little training</button>
+            <button type="button" data-preset="70,75">Fast adoption, more training</button>
             <button type="button" data-preset="20,30">Slow adoption</button>
           </div>
         </div>
@@ -119,12 +118,12 @@
           <p class="verdict" aria-live="polite"></p>
         </div>
       </div>
-      <figcaption class="cap"><b>Fig. 2.</b> A toy model from my January 2026 essay <a href="https://agentsandagency.substack.com/p/the-liquidity-crisis-of-expertise" target="_blank" rel="noopener">The Liquidity Crisis of Expertise</a>, which argues a profession can run out of usable judgment the way a bank runs out of cash. Seniors retire, juniors learn by doing the work AI now absorbs, and captured expertise takes about a decade to mature. It illustrates the argument and forecasts nothing.</figcaption>
+      <figcaption class="cap"><b>Fig. 2.</b> A simple model of the argument in my January 2026 essay <a href="essays/the-liquidity-crisis-of-expertise.html">The Liquidity Crisis of Expertise</a>. Senior people retire. Junior people used to replace them by learning on the job, and AI is taking over the work they learned from. I made up the numbers to show the idea.</figcaption>
     </figure>
     <figure class="fig" data-fig="challenger" id="fig-challenger" data-reveal>
       <div class="fig-top">
         <span class="fig-no">Fig. 3</span>
-        <h3 class="fig-title">Challenger or sycophant?</h3>
+        <h3 class="fig-title">An agent that agrees, and one that argues</h3>
         <a class="fig-src" href="https://agentsandagency.substack.com/p/the-rise-of-the-agentic-class-ai" target="_blank" rel="noopener">Read the essay &rarr;</a>
       </div>
       <div class="prompts" role="group" aria-label="Pick something to tell the agents">
@@ -135,13 +134,12 @@
       <div class="chat" aria-live="polite">
         <p class="bubble me">We should replace our intern program with AI agents.</p>
         <div class="replies">
-          <div class="reply syc"><span class="who"><i aria-hidden="true"></i>Sycophant agent</span><p>Smart move. Agents work weekends and never need parking.</p><span class="after">Feels great and teaches you nothing.</span></div>
-          <div class="reply cha"><span class="who"><i aria-hidden="true"></i>Challenger agent</span><p>Where will your senior people come from in ten years if nobody starts at the bottom?</p><span class="after">Mildly annoying, and it shows you where the plan breaks.</span></div>
+          <div class="reply syc"><span class="who"><i aria-hidden="true"></i>The one that agrees</span><p>Smart move. Agents work weekends and never need parking.</p><span class="after">Agrees with you</span></div>
+          <div class="reply cha"><span class="who"><i aria-hidden="true"></i>The one that argues</span><p>Where will your senior people come from in ten years if nobody starts at the bottom?</p><span class="after">Points out a problem</span></div>
         </div>
       </div>
-      <figcaption class="cap"><b>Fig. 3.</b> From my October 2025 essay <a href="https://agentsandagency.substack.com/p/the-rise-of-the-agentic-class-ai" target="_blank" rel="noopener">The Rise of the Agentic Class</a>. It argues the biggest design choice in AI is whether agents challenge our thinking or flatter it, and that the answer will sort people into a new digital divide. Same question, two agents.</figcaption>
+      <figcaption class="cap"><b>Fig. 3.</b> From my October 2025 essay <a href="essays/the-rise-of-the-agentic-class.html">The Rise of the Agentic Class</a>. I think the people who choose agents that argue with them will end up better off than the people who choose ones that agree. Here are two agents answering the same person.</figcaption>
     </figure>
-    <div class="next"><span>Back to</span><a href="lab.html">The Lab</a></div>
   </div>
 </section>
 
@@ -151,31 +149,30 @@
     <div class="foot">
       <div>
         <a class="brand" href="index.html" aria-label="Agents &amp; Agency, home"><svg class="mark" viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2457F5"/><circle cx="22" cy="12" r="9" fill="#12B07A"/><path d="M17 4.52A9 9 0 0 1 17 19.48A9 9 0 0 1 17 4.52Z" fill="currentColor"/></svg><span class="wordmark">Agents <span class="amp">&amp;</span> Agency</span></a>
-        <p class="fine">Essays, research, and prototypes by Derek Özkal on AI, work, and human agency.</p>
+        <p class="fine">Derek Özkal writes, teaches, and speaks about AI and work. He is based in Kansas City.</p>
       </div>
       <nav class="foot-nav" aria-label="Footer">
-        <a href="writing.html">Writing</a><a href="ideas.html">Ideas in brief</a>
-        <a href="research.html">Research</a><a href="media.html">Watch &amp; listen</a>
-        <a href="lab.html">The Lab</a><a href="playground.html">Playground</a>
-        <a href="interactive.html">Interactive essays</a><a href="about.html">About</a>
-        <a href="about.html#contact">Contact</a><a href="cv.pdf">CV (PDF)</a>
-        <a href="https://agentsandagency.substack.com" target="_blank" rel="noopener">Substack</a><a href="https://www.linkedin.com/in/derekozkal" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="speaking.html">Speaking &amp; training</a><a href="ideas.html">Essay summaries</a>
+        <a href="writing.html">Writing</a><a href="cv.pdf">CV (PDF)</a>
+        <a href="research.html">Research</a><a href="https://agentsandagency.substack.com" target="_blank" rel="noopener">Substack</a>
+        <a href="about.html">About</a><a href="https://www.linkedin.com/in/derekozkal" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="contact.html">Contact</a><a href="lab.html">Side projects</a>
       </nav>
       <div class="foot-side">
         <p class="k">Share this site</p>
         <div class="share">
           <button type="button" class="share-copy" data-copy="https://agentsandagency.com/">Copy link</button>
           <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fagentsandagency.com%2F" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://bsky.app/intent/compose?text=Agents%20and%20Agency%2C%20essays%20and%20prototypes%20on%20AI%2C%20work%2C%20and%20human%20agency%20by%20Derek%20%C3%96zkal%3A%20https%3A%2F%2Fagentsandagency.com%2F" target="_blank" rel="noopener">Bluesky</a>
+          <a href="https://bsky.app/intent/compose?text=Derek%20%C3%96zkal%20on%20AI%20and%20work%3A%20https%3A%2F%2Fagentsandagency.com%2F" target="_blank" rel="noopener">Bluesky</a>
         </div>
         <p class="k" style="margin-top:24px">For AI agents</p>
         <div class="share"><a href="agents.html">A page written for agents</a><a href="llms.txt">llms.txt</a></div>
       </div>
     </div>
-    <div class="foot-base"><span>&copy; <span data-year>2026</span> Derek Özkal</span><span>Plain HTML on GitHub Pages. Written by me, built with Claude.</span></div>
+    <div class="foot-base"><span>&copy; <span data-year>2026</span> Derek Özkal</span><span>I write the essays. Claude helped build the site.</span></div>
   </div>
 </footer>
-<script src="assets/site.js?v=1227"></script>
+<script src="assets/site.js?v=1229"></script>
 <script src="assets/figs.js"></script>
 <script>
 (function(){
@@ -189,12 +186,12 @@
     onYes:function(){$('fig-moves')._fig.run();}});
   AA.agent.when({id:'int-fig2',after:5000,inView:'#fig-liquidity',dwell:3500,
     test:function(){return untouched('fig-liquidity');},
-    msg:"Want to see the expensive fix? I'll move both sliders for you.",
+    msg:"Want to see what more training does? I'll move both sliders for you.",
     yes:'Show me',no:"I'll do it",target:'#fig-liquidity .model',
     onYes:function(){$('fig-liquidity')._fig.preset(70,75);}});
   AA.agent.when({id:'int-fig3',after:5000,inView:'#fig-challenger',dwell:3500,
     test:function(){return untouched('fig-challenger');},
-    msg:"I picked a question for you, the one about a grant proposal. Want to see how each agent answers?",
+    msg:"I picked the question about a grant proposal for you. Want to see how each agent answers?",
     yes:'Show me',no:'Not that one',target:'#fig-challenger .prompts',
     onYes:function(){$('fig-challenger')._fig.set(1);}});
   AA.agent.when({id:'int-stop',after:4000,dwell:0,
